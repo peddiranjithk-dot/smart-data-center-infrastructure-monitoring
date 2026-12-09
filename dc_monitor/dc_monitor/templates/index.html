@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Data Center Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <header>
+    <h1>Smart Data Center Infrastructure Monitoring</h1>
+    <span id="updated">Connecting…</span>
+  </header>
+
+  <main>
+    <section id="summary" class="summary"></section>
+    <section id="racks" class="grid"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Trend</h2>
+        <select id="rackSelect">
+          {% for r in racks %}<option>{{ r }}</option>{% endfor %}
+        </select>
+        <select id="metricSelect">
+          <option value="temperature">Temperature</option>
+          <option value="humidity">Humidity</option>
+          <option value="power">Power</option>
+          <option value="cpu_load">CPU load</option>
+        </select>
+      </div>
+      <canvas id="chart" height="90"></canvas>
+    </section>
+
+    <section class="panel">
+      <h2>Alerts</h2>
+      <table id="alerts">
+        <thead><tr><th>Time (UTC)</th><th>Rack</th><th>Metric</th><th>Value</th><th>Level</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    window.UNITS = {{ units|tojson }};
+    window.THRESHOLDS = {{ thresholds|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
